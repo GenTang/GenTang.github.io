@@ -1,0 +1,8 @@
+flowchart TD
+    A[Proposed action] --> B{Authorization rules}
+    B -->|Allow| E[Execute within approved scope]
+    B -->|Ask| C[Pause and show the action and scope]
+    B -->|Deny| F[Do not execute]
+    C --> D{Accountable approver's decision}
+    D -->|Approve| E
+    D -->|Reject| F
