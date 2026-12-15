@@ -311,9 +311,10 @@ test("exports bilingual About pages and the static search index", async () => {
 });
 
 test("exports crawl controls, sitemap, feeds, canonical metadata, and correct page languages", async () => {
-  const [robots, sitemap, rss, atom, home, latest, publishedBlog, english, englishBlog] = await Promise.all([
+  const [robots, sitemap, textSitemap, rss, atom, home, latest, publishedBlog, english, englishBlog] = await Promise.all([
     readFile(join(outputRoot, "robots.txt"), "utf8"),
     readFile(join(outputRoot, "sitemap.xml"), "utf8"),
+    readFile(join(outputRoot, "sitemap.txt"), "utf8"),
     readFile(join(outputRoot, "rss.xml"), "utf8"),
     readFile(join(outputRoot, "atom.xml"), "utf8"),
     html("/zh/"),
@@ -333,6 +334,17 @@ test("exports crawl controls, sitemap, feeds, canonical metadata, and correct pa
   assert.match(robots, /User-agent: GPTBot\nDisallow: \//);
   assert.match(robots, /User-agent: Google-Extended\nDisallow: \//);
   assert.match(robots, new RegExp(`Sitemap: ${publicUrl("/sitemap.xml").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+  assert.ok(robots.includes(`Sitemap: ${publicUrl("/sitemap.txt")}`));
+
+  const textSitemapUrls = textSitemap.trimEnd().split("\n");
+  const xmlSitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.ok(textSitemap.endsWith("\n"));
+  assert.equal(new Set(textSitemapUrls).size, textSitemapUrls.length);
+  assert.deepEqual(textSitemapUrls, xmlSitemapUrls);
+  for (const url of textSitemapUrls) {
+    assert.equal(new URL(url).origin, siteRoot.origin);
+    assert.ok(!/\s/.test(url), `Invalid text sitemap URL: ${url}`);
+  }
 
   assert.ok(sitemap.includes(`<loc>${publicUrl("/zh/")}</loc>`));
   assert.ok(sitemap.includes(`<loc>${publicUrl("/zh/blog")}</loc>`));

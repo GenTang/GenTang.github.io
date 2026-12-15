@@ -210,6 +210,7 @@ async function writeCrawlerFiles(entries, overviews) {
     "</urlset>",
     "",
   ].join("\n");
+  const textSitemap = `${uniqueRoutes.map(({ route }) => absoluteUrl(route)).join("\n")}\n`;
   const robots = [
     "# Ordinary search engines and answer-oriented crawlers may index the site.",
     "User-agent: *",
@@ -232,12 +233,14 @@ async function writeCrawlerFiles(entries, overviews) {
     "Disallow: /",
     "",
     `Sitemap: ${absoluteUrl("/sitemap.xml")}`,
+    `Sitemap: ${absoluteUrl("/sitemap.txt")}`,
     "",
   ].join("\n");
 
   await Promise.all([
     writeFile(join(outputRoot, "robots.txt"), robots, "utf8"),
     writeFile(join(outputRoot, "sitemap.xml"), sitemap, "utf8"),
+    writeFile(join(outputRoot, "sitemap.txt"), textSitemap, "utf8"),
   ]);
 }
 
