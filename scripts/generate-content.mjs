@@ -325,6 +325,10 @@ export async function generateContent() {
   ].join("\n\n");
 
   await mkdir(generatedRoot, { recursive: true });
+  await writeFile(join(generatedRoot, "reader-images.json"), JSON.stringify({
+    book: imagesByLanguage,
+    blog: blogImagesByLanguage,
+  }));
   const searchEntryCount = await writeSearchIndex(markdown, metadata);
   const temporaryModule = `${generatedModule}.tmp`;
   await writeFile(temporaryModule, source, "utf8");

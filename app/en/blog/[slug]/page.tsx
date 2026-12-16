@@ -70,6 +70,7 @@ export default async function EnglishBlogPost({ params }: BlogPageProps) {
       <ReadingPage
         lang="en"
         kind="blog"
+        currentHref={post.href}
         source={source}
         images={getBlogImages("en", slug)}
         languageHref={alternate?.href ?? "/zh/blog"}

@@ -4,6 +4,7 @@ import bookConfig from "@/content/zh/books/deconstructing_LLM/book.json";
 import outlineImage from "@/content/zh/books/deconstructing_LLM/deconstructing-llm-outline.webp";
 import { JsonLd } from "@/app/components/JsonLd";
 import { MarkdownContent } from "@/app/components/MarkdownContent";
+import { ReadWithAI } from "@/app/components/ReadWithAI";
 import { SiteFooter } from "@/app/components/SiteFooter";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { getMarkdownContent } from "@/app/lib/content";
@@ -109,6 +110,7 @@ export default function DeconstructingLlmOverview() {
               <a className="primary-link" href={sitePath(firstChapterHref)}>从第一章开始 <span>→</span></a>
               <a className="secondary-link" href={bookConfig.overview.videoUrl} target="_blank" rel="noreferrer">视频解读 <span>↗</span></a>
               <a className="secondary-link" href={bookConfig.overview.githubUrl} target="_blank" rel="noreferrer">配套代码 <span>↗</span></a>
+              <ReadWithAI lang="zh" title={bookConfig.title} href={bookHref} index />
             </div>
           </div>
         </section>

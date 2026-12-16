@@ -1,6 +1,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { writeReadingFiles } from "./lib/reading-files.mjs";
 import { effectiveContentDates, parseContentDocument } from "./lib/content-metadata.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -90,6 +91,9 @@ async function bookEntries(language = "zh") {
         language,
         route,
         title,
+        source,
+        chapterDirectory,
+        draft: document.metadata.draft?.toLowerCase() === "true",
         summary: language === "zh"
           ? `《解构大语言模型：从线性回归到通用智能》${title}`
           : `Deconstructing Large Language Models: ${title}`,
@@ -110,6 +114,8 @@ async function overviewEntries() {
       route: `/${language}/books/deconstructing_LLM`,
       title: `${config.title}: ${config.subtitle}`,
       summary: config.overview.seoDescription,
+      source: parseContentDocument(await readFile(join(bookRoot, "overview.md"), "utf8")).content,
+      resources: config.overview,
       published: config.dates.published,
       updated: config.dates.updated,
     };
@@ -148,6 +154,8 @@ async function blogEntries() {
         language,
         route: `/${language}/blog/${candidate.slug}`,
         title,
+        source: document.content,
+        slug: candidate.slug,
         summary: document.metadata.summary || title,
         ...dates,
       });
@@ -343,6 +351,13 @@ export async function prepareExport() {
     writeFile(join(outputRoot, ".nojekyll"), "", "utf8"),
     writeCrawlerFiles(crawlerEntries, overviews),
     writeFeeds(feedEntries),
+    writeReadingFiles({
+      outputRoot,
+      absoluteUrl,
+      overviews,
+      entries: crawlerEntries.filter((entry) => !entry.draft && (entry.slug || entry.chapterDirectory)),
+      images: JSON.parse(await readFile(join(projectRoot, ".generated", "reader-images.json"), "utf8")),
+    }),
     markEnglishPages(),
   ]);
   console.log(`静态站点已生成到 out/，包含 ${feedEntries.length} 个订阅条目。\n`);

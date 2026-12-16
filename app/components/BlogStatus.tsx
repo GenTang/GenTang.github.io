@@ -17,10 +17,11 @@ type BlogStatusContent = {
 
 type BlogStatusProps = {
   essay: BlogStatusContent;
+  children?: React.ReactNode;
   headingLevel?: "h1" | "h2";
 };
 
-export function BlogStatus({ essay, headingLevel = "h2" }: BlogStatusProps) {
+export function BlogStatus({ essay, children, headingLevel = "h2" }: BlogStatusProps) {
   const Heading = headingLevel;
 
   return (
@@ -29,6 +30,7 @@ export function BlogStatus({ essay, headingLevel = "h2" }: BlogStatusProps) {
         <div>
           <span>{essay.sectionLabel}</span>
           {essay.sectionTitle && <Heading>{essay.sectionTitle}</Heading>}
+          {children}
         </div>
         {essay.sectionDescription && <p>{essay.sectionDescription}</p>}
       </div>

@@ -1990,7 +1990,8 @@ a {
 
 .blog-article .article-meta {
   align-items: center;
-  gap: 0;
+  flex-wrap: wrap;
+  gap: 10px 0;
   margin-top: 18px;
   font-family: inherit;
   font-size: 13px;
@@ -1998,16 +1999,33 @@ a {
   white-space: nowrap;
 }
 
-.blog-article .article-meta > * + *::before {
+.blog-article .article-meta > time + span::before {
   content: "·";
   margin: 0 10px;
   color: var(--line-strong);
 }
 
-.content-dates {
+.blog-index-main .section-heading button[aria-haspopup] {
+  margin-top: 16px;
+}
+
+.article-meta > button,
+.content-dates > button {
+  margin-left: auto;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.content-dates,
+.publication-dates {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px 18px;
+}
+
+.content-dates {
   margin: 0 0 18px;
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

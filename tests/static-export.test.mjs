@@ -756,18 +756,18 @@ test("exports formulas, footnotes, chapter images, and their anchors", async () 
   const englishSynthIdSummary = englishSynthIdMarkdown.match(/^summary:\s*(.+?)\s*$/m)?.[1];
   assert.match(publishedBlog, /id="comments-title">评论与讨论<\/h2>/);
   assert.match(publishedBlog, new RegExp(`src="${basePath}/generated/blog-images/zh/watermarking_on_aigc/pic/p-1\\.webp"`));
-  assert.ok(publishedBlog.includes(`<header class="article-header"><h1>${markdownTitle}</h1><p>${markdownSummary}</p><div class="article-meta"><time dateTime="2026-08-17">2026-08-17</time><span>约 15 分钟阅读</span></div></header>`));
+  assert.ok(publishedBlog.includes(`<header class="article-header"><h1>${markdownTitle}</h1><p>${markdownSummary}</p><div class="article-meta"><time dateTime="2026-08-17">2026-08-17</time><span>约 15 分钟阅读</span><button type="button"`));
   assert.doesNotMatch(publishedBlog, /article-kicker|draft-notice|article-endmark|BLOG · 001|前沿笔记/);
   assert.match(publishedBlog, /class="code-listing-title"/);
   assert.match(synthIdBlog, /id="comments-title">评论与讨论<\/h2>/);
   assert.match(synthIdBlog, new RegExp(`src="${basePath}/generated/blog-images/zh/watermarking_on_aigc_2/pic/p-1\\.webp"`));
   assert.ok(synthIdBlog.includes(`property="article:published_time" content="${synthIdPublished}"`));
   assert.match(englishBlog, new RegExp(`src="${basePath}/generated/blog-images/en/watermarking_on_aigc/pic/p-1\\.webp"`));
-  assert.ok(englishBlog.includes(`<header class="article-header"><h1>${englishTitle}</h1><p>${englishSummary}</p><div class="article-meta"><time dateTime="2026-08-17">2026-08-17</time><span>About 15 minutes</span></div></header>`));
+  assert.ok(englishBlog.includes(`<header class="article-header"><h1>${englishTitle}</h1><p>${englishSummary}</p><div class="article-meta"><time dateTime="2026-08-17">2026-08-17</time><span>About 15 minutes</span><button type="button"`));
   assert.match(englishBlog, /Key Takeaways \/ TL;DR/);
   assert.match(englishBlog, /class="code-listing-title"/);
   assert.match(englishSynthIdBlog, new RegExp(`src="${basePath}/generated/blog-images/en/watermarking_on_aigc_2/pic/p-1\\.webp"`));
-  assert.ok(englishSynthIdBlog.includes(`<header class="article-header"><h1>${englishSynthIdTitle}</h1><p>${englishSynthIdSummary}</p><div class="article-meta"><time dateTime="2026-08-20">2026-08-20</time><span>About 25 minutes</span></div></header>`));
+  assert.ok(englishSynthIdBlog.includes(`<header class="article-header"><h1>${englishSynthIdTitle}</h1><p>${englishSynthIdSummary}</p><div class="article-meta"><time dateTime="2026-08-20">2026-08-20</time><span>About 25 minutes</span><button type="button"`));
   assert.match(englishSynthIdBlog, /Key Takeaways \/ TL;DR/);
   assert.match(englishSynthIdBlog, /class="code-listing-title"/);
 
@@ -1269,4 +1269,67 @@ test("keeps mobile navigation compact and long-form content scrollable", async (
   assert.match(tocControls, /openChapterIds\.add\(currentChapterId\)/);
   assert.match(tocControls, /detail\.open = open/);
   assert.match(tocControls, /sessionStorage\.setItem/);
+});
+
+test("links reading actions to published Markdown without embedding prompts in HTML", async () => {
+  const root = await readFile(join(outputRoot, "llms.txt"), "utf8");
+  const routes = (await readFile(join(outputRoot, "sitemap.txt"), "utf8")).trim().split("\n");
+  for (const lang of ["en", "zh"]) {
+    assert.ok(root.includes(publicUrl(`/${lang}/llms.txt`)));
+    const index = await readFile(join(outputRoot, lang, "llms.txt"), "utf8");
+    assert.ok(index.includes(publicUrl(`/${lang}/books/deconstructing_LLM/index.md`)));
+    assert.ok(index.includes(publicUrl(`/${lang}/blog/index.md`)));
+    for (const url of routes.filter((route) => route.startsWith(publicUrl(`/${lang}/`)) && !route.endsWith("/about/"))) {
+      const route = new URL(url).pathname.slice(basePath.length);
+      const page = await html(route);
+      assert.ok(page.includes(`aria-haspopup="dialog">${lang === "zh" ? "让 AI 帮我读" : "Read with AI"}</button>`), route);
+      assert.doesNotMatch(page, /<dialog|Prompt preview|提示词预览|Upcoming chapters are placeholders/);
+      assert.ok(page.includes(`rel="describedby" type="text/markdown" href="${publicUrl("/llms.txt")}"`), route);
+      assert.ok(page.includes(`rel="alternate" type="text/markdown" href="${url}index.md"`), route);
+      const markdown = await readFile(join(outputRoot, route, "index.md"), "utf8");
+      assert.ok(markdown.includes(`](${url})`), route);
+      assert.ok(markdown.includes(lang === "zh" ? "唐亘" : "Gen Tang"), route);
+      assert.ok(markdown.includes("https://github.com/GenTang/GenTang.github.io/blob/main/LICENSE"), route);
+      assert.doesNotMatch(markdown, /\]\((?:\.\/|\/books\/|images\/)|Prompt preview|提示词预览/);
+      for (const [, href] of markdown.matchAll(/\]\((https?:\/\/[^\s)]+)/g)) {
+        if (!href.startsWith(siteRoot.href)) continue;
+        const path = decodeURIComponent(new URL(href).pathname.slice(basePath.length));
+        await access(path.endsWith("/") ? exportedPage(path) : join(outputRoot, path));
+      }
+    }
+  }
+});
+
+test("keeps section navigation, math, tables, code, footnotes and Notebook links in Markdown", async () => {
+  for (const lang of ["en", "zh"]) {
+    const book = `/${lang}/books/deconstructing_LLM`;
+    const overview = await readFile(join(outputRoot, book, "index.md"), "utf8");
+    assert.ok(overview.includes(publicUrl(`${book}/chapter-1/index.md`)));
+    assert.ok(overview.includes("https://github.com/GenTang/regression2chatgpt"));
+    const chapter = await readFile(join(outputRoot, book, "chapter-1/index.md"), "utf8");
+    assert.ok(chapter.includes(publicUrl(`${book}/chapter-1/1-1/index.md`)));
+    const section = await readFile(join(outputRoot, book, "chapter-1/1-1/index.md"), "utf8");
+    assert.ok(section.includes(await bookSectionTitle(lang, 1, "1_1")));
+    const original = await readFile(join("content", lang, "books/deconstructing_LLM/chapter_1/overview.md"), "utf8");
+    for (const [, date] of original.matchAll(/^(?:published|updated): (.+)$/gm)) {
+      assert.ok(section.split("\n")[0].includes(date));
+    }
+    assert.ok(!chapter.includes(publicUrl(`${book}/chapter-2/2-1/index.md`)));
+    const blog = await readFile(join(outputRoot, lang, "blog/index.md"), "utf8");
+    for (const post of await discoveredBlogPosts(lang)) {
+      assert.ok(blog.includes(publicUrl(`${post.route}/index.md`)));
+      const article = await readFile(join(outputRoot, post.route, "index.md"), "utf8");
+      assert.ok(article.includes(post.title));
+      if (post.published) assert.ok(article.includes(post.published));
+      if (post.updated) assert.ok(article.includes(post.updated));
+    }
+    const slug = "watermarking_on_aigc_2";
+    const source = await readFile(join("content", lang, "blog", slug, `${slug}.md`), "utf8");
+    const markdown = await readFile(join(outputRoot, lang, "blog", slug, "index.md"), "utf8");
+    for (const pattern of [/\$\$[^]*?\$\$/g, /^\|.*\|$/gm, /```[^]*?```/g, /^\[\^\d+\]:.*$/gm, /https:\/\/[^)]+\.ipynb/g]) {
+      const expected = source.match(pattern);
+      assert.ok(expected?.length, `Missing test fixture: ${pattern}`);
+      assert.deepEqual(markdown.match(pattern), expected);
+    }
+  }
 });
