@@ -10,6 +10,11 @@
   font-weight: 600;
 }
 
+.trigger:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .dialog {
   width: min(35rem, 94vw);
   max-height: 92dvh;
