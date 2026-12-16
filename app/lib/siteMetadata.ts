@@ -127,6 +127,9 @@ export function createPageMetadata({
     alternates: {
       canonical,
       languages,
+      types: /^\/(zh|en)(?:\/?$|\/(?:books|blog)(?:\/|$))/.test(path) && !noIndex
+        ? { "text/markdown": new URL("index.md", canonical).toString() }
+        : undefined,
     },
     robots: noIndex
       ? { index: false, follow: true }

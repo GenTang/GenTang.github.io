@@ -4,6 +4,7 @@ import bookConfig from "@/content/en/books/deconstructing_LLM/book.json";
 import outlineImage from "@/content/en/books/deconstructing_LLM/deconstructing-llm-outline.webp";
 import { JsonLd } from "@/app/components/JsonLd";
 import { MarkdownContent } from "@/app/components/MarkdownContent";
+import { ReadWithAI } from "@/app/components/ReadWithAI";
 import { SiteFooter } from "@/app/components/SiteFooter";
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { getMarkdownContent } from "@/app/lib/content";
@@ -118,6 +119,7 @@ export default function EnglishDeconstructingLlmOverview() {
               >
                 Companion Code <span>↗</span>
               </a>
+              <ReadWithAI lang="en" title={bookConfig.title} href={bookHref} index />
             </div>
           </div>
         </section>

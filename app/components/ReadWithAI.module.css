@@ -1,0 +1,89 @@
+.trigger,
+.dialog button {
+  cursor: pointer;
+}
+
+.trigger {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.dialog {
+  width: min(35rem, 94vw);
+  max-height: 92dvh;
+  padding: 16px clamp(16px, 4vw, 28px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px 4px;
+  box-shadow: 0 16px 48px var(--shadow);
+  font: 14px/1.5 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: left;
+  white-space: normal;
+  letter-spacing: normal;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(4 19 33 / 60%);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.row strong {
+  font-size: 21px;
+}
+
+.row a {
+  color: var(--accent);
+}
+
+.close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 24px;
+}
+
+.dialog label {
+  display: block;
+  margin: 16px 0;
+  font-weight: 600;
+}
+
+.dialog textarea {
+  display: block;
+  margin-top: 6px;
+  padding: 10px;
+  width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.dialog textarea:read-only {
+  background: var(--surface-soft);
+  font-size: 14px;
+  max-height: 32dvh;
+}
+
+.feedback {
+  min-height: 1.5em;
+  margin-top: 8px;
+  color: var(--accent);
+}

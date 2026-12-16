@@ -3,8 +3,10 @@ import enContent from "@/content/en/site.json";
 import zhContent from "@/content/zh/site.json";
 import { getDeconstructingLlmNavigation } from "@/app/lib/deconstructingLlmContent";
 import { sitePath } from "@/app/lib/sitePath";
+import { englishHomeTitle, homeTitle } from "@/app/lib/siteMetadata";
 import { getBlogPosts } from "@/app/lib/content";
 import { BlogStatus } from "./BlogStatus";
+import { ReadWithAI } from "./ReadWithAI";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -53,6 +55,7 @@ export function HomeView({ lang }: { lang: "zh" | "en" }) {
               <a className="secondary-link" href={sitePath(hero.secondaryCta.href)}>
                 {hero.secondaryCta.label}
               </a>
+              <ReadWithAI lang={lang} href={`/${lang}/`} title={lang === "zh" ? homeTitle : englishHomeTitle} index />
             </div>
           </div>
 

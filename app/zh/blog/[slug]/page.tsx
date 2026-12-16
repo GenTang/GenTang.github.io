@@ -68,6 +68,7 @@ export default async function ChineseBlogPost({ params }: BlogPageProps) {
       <ReadingPage
         lang="zh"
         kind="blog"
+        currentHref={post.href}
         source={source}
         images={getBlogImages("zh", slug)}
         languageHref={alternate?.href ?? "/en/blog"}

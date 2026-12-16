@@ -5,6 +5,7 @@ import { ActiveTocScroller } from "./ActiveTocScroller";
 import { BookTocControls } from "./BookTocControls";
 import { GiscusComments } from "./GiscusComments";
 import { MarkdownContent } from "./MarkdownContent";
+import { ReadWithAI } from "./ReadWithAI";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -15,7 +16,7 @@ type ReadingPageProps = {
   images?: Record<string, string>;
   article?: ReadingArticleMeta;
   bookNavigation?: BookNavigation;
-  currentHref?: string;
+  currentHref: string;
   languageHref?: string;
   previousPage?: PaginationPage;
   nextPage?: PaginationPage;
@@ -104,6 +105,8 @@ export function ReadingPage({
     ? currentBookTitle ?? bookNavigation?.title ?? (en ? "Book contents" : "全书目录")
     : article?.title ?? (en ? "Article outline" : "文章目录");
 
+  const reader = <ReadWithAI key={currentHref} lang={lang} title={mobileOutlineTitle} href={currentHref} />;
+
   const renderSidebarContent = () => (
     <>
       {!isBook && (
@@ -126,7 +129,6 @@ export function ReadingPage({
               <span>03 · {en ? "The role of context" : "即将发布"}</span>
             </nav>
           )}
-          {en && <small>Upcoming chapters are placeholders for your manuscript.</small>}
         </>
       ) : (
         <nav aria-label={en ? "Article outline" : "文章目录"}>
@@ -171,6 +173,7 @@ export function ReadingPage({
                 <div className="article-meta">
                   <time dateTime={article.date}>{article.date}</time>
                   <span>{article.readingTime}</span>
+                  {reader}
                 </div>
               </header>
 
@@ -183,7 +186,12 @@ export function ReadingPage({
             </>
           )}
 
-          {contentOnly && dates?.published && <PublicationDates lang={lang} dates={dates} />}
+          {contentOnly && (
+            <div className="content-dates">
+              {dates?.published && <PublicationDates lang={lang} dates={dates} />}
+              {reader}
+            </div>
+          )}
 
           <MarkdownContent
             lang={lang}
@@ -230,7 +238,7 @@ function PublicationDates({ lang, dates }: { lang: "zh" | "en"; dates: ContentDa
   const updatedIsDifferent = dates.updated && dates.updated !== dates.published;
 
   return (
-    <div className="content-dates" aria-label={lang === "zh" ? "内容日期" : "Content dates"}>
+    <div className="publication-dates" aria-label={lang === "zh" ? "内容日期" : "Content dates"}>
       {dates.published && (
         <span>{lang === "zh" ? "发布于" : "Published"} <time dateTime={dates.published}>{formatContentDate(dates.published, lang)}</time></span>
       )}

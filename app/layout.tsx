@@ -37,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
+        <link rel="describedby" type="text/markdown" href={absoluteSiteUrl("/llms.txt")} />
         <link rel="alternate" type="application/rss+xml" title="小胖笔记 RSS" href={absoluteSiteUrl("/rss.xml")} />
         <link rel="alternate" type="application/atom+xml" title="小胖笔记 Atom" href={absoluteSiteUrl("/atom.xml")} />
       </head>
