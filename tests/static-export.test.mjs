@@ -1271,7 +1271,7 @@ test("keeps mobile navigation compact and long-form content scrollable", async (
   assert.match(tocControls, /sessionStorage\.setItem/);
 });
 
-test("links reading actions to published Markdown without embedding prompts in HTML", async () => {
+test("exports disabled reading actions with Markdown links and no embedded prompt", async () => {
   const root = await readFile(join(outputRoot, "llms.txt"), "utf8");
   const routes = (await readFile(join(outputRoot, "sitemap.txt"), "utf8")).trim().split("\n");
   for (const lang of ["en", "zh"]) {
@@ -1282,7 +1282,7 @@ test("links reading actions to published Markdown without embedding prompts in H
     for (const url of routes.filter((route) => route.startsWith(publicUrl(`/${lang}/`)) && !route.endsWith("/about/"))) {
       const route = new URL(url).pathname.slice(basePath.length);
       const page = await html(route);
-      assert.ok(page.includes(`aria-haspopup="dialog">${lang === "zh" ? "让 AI 帮我读" : "Read with AI"}</button>`), route);
+      assert.ok(page.includes(`disabled="" aria-haspopup="dialog">${lang === "zh" ? "让 AI 帮我读" : "Read with AI"}</button>`), route);
       assert.doesNotMatch(page, /<dialog|Prompt preview|提示词预览|Upcoming chapters are placeholders/);
       assert.ok(page.includes(`rel="describedby" type="text/markdown" href="${publicUrl("/llms.txt")}"`), route);
       assert.ok(page.includes(`rel="alternate" type="text/markdown" href="${url}index.md"`), route);

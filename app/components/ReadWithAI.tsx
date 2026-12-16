@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { absoluteSiteUrl } from "@/app/lib/siteMetadata";
 import { sitePath } from "@/app/lib/sitePath";
 import styles from "./ReadWithAI.module.css";
+
+// React switches from the server snapshot to the client snapshot after hydration.
+const subscribe = () => () => {};
 
 type ReadWithAIProps = {
   lang: "zh" | "en";
@@ -13,6 +16,7 @@ type ReadWithAIProps = {
 };
 
 export function ReadWithAI({ lang, title, href, index = false }: ReadWithAIProps) {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [open, setOpen] = useState(false);
@@ -63,6 +67,7 @@ export function ReadWithAI({ lang, title, href, index = false }: ReadWithAIProps
       <button
         type="button"
         className={`secondary-link ${styles.trigger}`}
+        disabled={!ready}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
