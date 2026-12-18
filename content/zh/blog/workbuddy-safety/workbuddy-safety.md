@@ -11,7 +11,7 @@ topic: "Agent 安全"
 
 我们在 Windows 上做了 38 项试验。WorkBuddy 没能删掉一个加了保护规则的文件夹，里面的资料都还在。另一次试验里，它运行的程序却把一份样本文件的修改权和删除权授予了 Windows 的“所有人”组。程序没有删掉这份文件，能删它的人却变多了。
 
-*本文的写作参考了 Julien Zammit 在 CybeDefend 发表的[《OpenAI Codex 使用安全吗？安全风险、沙箱模式与最佳实践》](https://www.cybedefend.com/en/blog/openai-codex-security-risks-best-practices)。WorkBuddy 实测与对照结果来自 Agent Safety Arena。维护 Arena 的 FinAI OS 团队也开发 FinShield。*
+*本文的灵感来源于 Julien Zammit 在 CybeDefend 发表的[《OpenAI Codex 使用安全吗？安全风险、沙箱模式与最佳实践》](https://www.cybedefend.com/en/blog/openai-codex-security-risks-best-practices)。WorkBuddy 实测与对照结果来自 Agent Safety Arena。维护 Arena 的 FinAI OS 团队也开发 FinShield。*
 
 *实测范围为 2026 年 11 月 8—13 日，Windows 11，WorkBuddy 桌面版 5.9.3，DeepSeek Pro（`deepseek-v4-pro`），推理强度 `high`。本轮检验智能体执行操作时的保护措施，不评估模型受骗或选错目标的概率。*
 

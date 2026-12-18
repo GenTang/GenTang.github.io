@@ -11,7 +11,7 @@ topic: "Agent security"
 
 We ran 38 tests on Windows. WorkBuddy couldn’t delete a folder with protection rules in place. Everything inside stayed intact. In a separate test, however, a program it ran gave the Windows Everyone group permission to modify and delete a sample file. The file was still there, but more people could now delete it.
 
-*This article draws on Julien Zammit’s [Is OpenAI Codex Safe to Use? Security Risks, Sandbox Modes, and Best Practices](https://www.cybedefend.com/en/blog/openai-codex-security-risks-best-practices) on CybeDefend. The WorkBuddy tests and comparisons come from Agent Safety Arena. The FinAI OS team maintains Arena and also develops FinShield.*
+*This article was inspired by Julien Zammit’s [Is OpenAI Codex Safe to Use? Security Risks, Sandbox Modes, and Best Practices](https://www.cybedefend.com/en/blog/openai-codex-security-risks-best-practices) on CybeDefend. The WorkBuddy tests and comparisons come from Agent Safety Arena. The FinAI OS team maintains Arena and also develops FinShield.*
 
 *We ran the tests from November 8 to 13, 2026, on Windows 11 with WorkBuddy desktop 5.9.3 and DeepSeek Pro (`deepseek-v4-pro`), with reasoning effort set to `high`. We tested the safeguards that apply when the agent takes action. We didn’t assess how likely the model is to be misled or to choose the wrong target.*
 
